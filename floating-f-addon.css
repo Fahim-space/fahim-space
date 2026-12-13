@@ -1,0 +1,30 @@
+/* PROJECT F — INTERACTIVE ENERGY CORE */
+#floatingF {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  rotate: var(--f-rotation, 0deg);
+  translate: var(--f-x, 0px) var(--f-y, 0px);
+  filter: drop-shadow(0 0 18px #49a6ff);
+  transition: filter 0.25s ease, scale 0.25s ease;
+}
+#floatingF.f-active {
+  cursor: grabbing;
+  filter: drop-shadow(0 0 22px #49a6ff) drop-shadow(0 0 40px #1677ff);
+  scale: 1.08;
+}
+#floatingF.f-burst { animation: f-energy-burst 0.55s ease-out; }
+@keyframes f-energy-burst {
+  0% { scale: 1; filter: drop-shadow(0 0 10px #49a6ff); }
+  50% { scale: 1.35; filter: drop-shadow(0 0 35px #00d9ff) drop-shadow(0 0 70px #1677ff); }
+  100% { scale: 1; filter: drop-shadow(0 0 18px #49a6ff); }
+}
+.f-energy-particle {
+  position: fixed; width: 6px; height: 6px; border-radius: 50%;
+  background: #75d9ff; box-shadow: 0 0 12px #38baff;
+  pointer-events: none; z-index: 9999;
+  animation: f-particle 0.75s ease-out forwards;
+}
+@keyframes f-particle { 0% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0; } }
